@@ -33,6 +33,10 @@ public class CatalogueService {
     private String appEnv;
     
     public List<Category> findAllCAtegory(){
-        return categoryRepository.findAll();
+        List<Category> categories = categoryRepository.findAll();
+        if(categories.isEmpty()){
+            throw new DataNotFoundException("La liste des catégories est vide");
+        }
+        return categories;
     }
 }
